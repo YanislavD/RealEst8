@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RealEst8 - Home</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="header">
+    <div class="container nav">
+        <a class="logo" href="/">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M3 11l9-7 9 7" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 21v-6h6v6" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            RealEst8
+        </a>
+        <nav class="nav-links">
+            <a th:href="@{/profile}">Моят профил</a>
+            <a class="btn btn-outline" th:href="@{/buy}">Разгледай</a>
+            <a class="btn btn-primary" th:href="@{/sell}">Продай</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="hero-section hero">
+        <div class="hero-text">
+            <h1>
+                Добре дош<span th:text="${gender == gender.WOMEN? 'ла' : 'ъл'}"></span>,
+                <span th:text="${user.username}">Потребител</span>!
+            </h1>
+            <p>Тук можеш да управляваш своите имоти, да продаваш или купуваш нови, и да следиш актуалните оферти.</p>
+        </div>
+    </section>
+
+    <section class="properties" th:if="${user.propertyList != null and !user.propertyList.isEmpty()}">
+        <h3 class="section-title">Твоите имоти за продажба</h3>
+        <div class="card-grid">
+            <article th:each="property : ${user.propertyList}" class="card">
+                <img th:if="${property.image != null and !property.image.isEmpty()}" th:src="@{${property.image}}" alt="Property Image">
+                <div class="card-body">
+                    <div class="price" th:text="${property.price} + ' €'">100000 €</div>
+                    <div class="badge" th:text="${property.title}">Имот</div>
+                    <p th:text="${property.description}" style="color: var(--muted);"></p>
+                    <div class="form-actions">
+                        <a class="btn btn-outline" th:href="@{/property/{id}/edit(id=${property.id})}">Редактиране</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+    <p th:if="${#lists.isEmpty(user.propertyList)}" style="text-align:center; color: var(--muted);">Все още нямате имоти за продажба.</p>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>© <span id="y"></span> RealEst8</div>
+            <nav class="nav-links">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">X</a>
+                <a href="#">Контакти</a>
+                <a href="#">Поверителност</a>
+                <a href="#">Условия</a>
+            </nav>
+        </div>
+    </div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

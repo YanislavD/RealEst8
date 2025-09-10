@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>RealEst8 - Добави имот</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="/"><span class="logo-badge"></span> RealEst8</a>
+    <nav class="nav-links">
+      <a th:href="@{/dashboard}">Начало</a>
+      <a th:href="@{/profile}">Моят профил</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="form">
+    <h2>Добави нов имот</h2>
+    <form th:action="@{/sell}" th:object="${createPropertyRequest}" method="post">
+      <div class="form-row">
+        <label for="title">Заглавие *</label>
+        <input class="input" type="text" id="title" th:field="*{title}" placeholder="Въведи заглавие" required>
+      </div>
+
+      <div class="form-row">
+        <label for="image">Снимка (URL) *</label>
+        <input class="input" type="text" id="image" th:field="*{image}" placeholder="https://example.com/photo.jpg" required>
+        <div th:if="${#fields.hasErrors('image')}" th:errors="*{image}" class="badge" style="margin-top:6px; border-color: rgba(239,68,68,0.5); color:#fecaca;"></div>
+      </div>
+
+      <div class="form-row">
+        <label for="type">Тип имот *</label>
+        <select id="type" th:field="*{type}" required>
+          <option value="" disabled selected>Избери тип</option>
+          <option th:each="t : ${types}" th:value="${t}" th:text="${#strings.capitalize(#strings.toLowerCase(t))}"></option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="description">Описание *</label>
+        <textarea class="input" id="description" th:field="*{description}" placeholder="Въведи описание" required></textarea>
+      </div>
+
+      <div class="form-row">
+        <label for="price">Цена *</label>
+        <div class="input-group">
+          <span class="input-prefix">€</span>
+          <input class="input with-prefix" type="number" step="0.01" id="price" th:field="*{price}" placeholder="напр. 185000" required>
+        </div>
+        <small class="badge" style="margin-top:6px; background:#eef2ff; border-color:#c7d2fe; color:#1e3a8a;">Посочи обща цена в евро</small>
+      </div>
+
+      <div class="form-row">
+        <label for="location">Локация *</label>
+        <input class="input" type="text" id="location" th:field="*{location}" placeholder="Град/Квартал" required>
+      </div>
+
+      <div class="form-row">
+        <label for="size">Размер (кв.м)</label>
+        <div class="input-group">
+          <input class="input with-suffix" type="number" step="0.01" id="size" th:field="*{size}" placeholder="напр. 82">
+          <span class="input-suffix">кв.м</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="rooms">Разпределение</label>
+        <select id="rooms" th:field="*{rooms}">
+          <option value="" selected>Избери</option>
+          <option value="1">Едностаен</option>
+          <option value="2">Двустаен</option>
+          <option value="3">Тристаен</option>
+          <option value="4">Четиристаен</option>
+          <option value="5">Многостаен</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="yearBuild">Година на построяване</label>
+        <input class="input" type="number" id="yearBuild" th:field="*{yearBuild}" placeholder="Година">
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Добави имот</button>
+        <a th:href="@{/dashboard}" class="btn btn-outline">Назад</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div>© <span id="y"></span> RealEst8</div>
+      <nav class="nav-links">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">X</a>
+        <a href="#">Контакти</a>
+        <a href="#">Поверителност</a>
+        <a href="#">Условия</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

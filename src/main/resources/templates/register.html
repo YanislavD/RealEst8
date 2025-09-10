@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация - RealEst8</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="/">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 11l9-7 9 7" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 21v-6h6v6" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        RealEst8
+      </a>
+      <nav class="nav-links">
+        <a href="/login" class="btn btn-outline">Вход</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="margin-top:24px;">
+    <div th:if="${error}" class="badge" style="display:block; margin-bottom:12px; background:#fee2e2; border-color: rgba(239,68,68,0.5); color:#b91c1c;">[[${error}]]</div>
+    <div class="auth-wrap">
+      <section class="auth-hero">
+        <h1>Създай своя акаунт</h1>
+        <p>Присъедини се към RealEst8 и публикувай или разглеждай имоти.</p>
+        <div class="auth-bullets">
+          <span class="badge">Публикувай обяви бързо и лесно</span>
+          <span class="badge">Откривай имоти по твой вкус</span>
+          <span class="badge">Защита на данните и сигурност</span>
+        </div>
+      </section>
+
+      <form class="form" th:action="@{/register}" method="post" th:object="${registerRequest}">
+        <h2>Регистрация</h2>
+        <div class="form-row">
+          <label>Потребителско име</label>
+          <input class="input" type="text" th:field="*{username}" placeholder="Потребителско име" required>
+        </div>
+        <div class="form-row">
+          <label>Парола</label>
+          <input class="input" type="password" th:field="*{password}" placeholder="Парола" required>
+        </div>
+        <div class="form-row">
+          <label>Пол</label>
+          <select th:field="*{gender}" required>
+            <option value="" disabled selected>Изберете пол</option>
+            <option th:each="g : ${genders}" th:value="${g}" th:text="${#strings.capitalize(#strings.toLowerCase(g.name()))}"></option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Държава</label>
+          <select th:field="*{country}" required>
+            <option value="" disabled selected>Изберете държава</option>
+            <option th:each="c : ${countries}" th:value="${c}" th:text="${#strings.capitalize(#strings.toLowerCase(c))}"></option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Регистрация</button>
+          <a class="btn btn-outline" href="/login">Имаш профил?</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>© <span id="y"></span> RealEst8</div>
+        <nav class="nav-links">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">X</a>
+          <a href="#">Контакти</a>
+          <a href="#">Поверителност</a>
+          <a href="#">Условия</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Детайли за имот - RealEst8</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="/"><span class="logo-badge"></span> RealEst8</a>
+    <nav class="nav-links">
+      <a th:href="@{/dashboard}">Начало</a>
+      <a th:href="@{/profile}">Моят профил</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="form" style="max-width: 800px;">
+    <h2 th:text="${property.title}">Името на имота</h2>
+
+    <div class="form-row" style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div>
+        <label>Цена</label>
+        <div class="badge" th:text="${property.price} + ' €'">100000 €</div>
+      </div>
+      <div>
+        <label>Локация</label>
+        <div class="badge" th:text="${property.location}">София</div>
+      </div>
+      <div>
+        <label>Тип</label>
+        <div class="badge" th:text="${property.type}">Апартамент</div>
+      </div>
+      <div>
+        <label>Продавач</label>
+        <div class="badge" th:text="${property.seller.username}">Име на продавач</div>
+      </div>
+      <div>
+        <label>Активен</label>
+        <div class="badge" th:text="${property.active ? 'Да' : 'Не'}">Да</div>
+      </div>
+      <div>
+        <label>Година на строеж</label>
+        <div class="badge" th:text="${property.yearBuild}">2020</div>
+      </div>
+      <div>
+        <label>Брой стаи</label>
+        <div class="badge" th:text="${property.rooms}">3</div>
+      </div>
+      <div>
+        <label>Размер (кв.м)</label>
+        <div class="badge" th:text="${property.size}">85</div>
+      </div>
+      <div>
+        <label>Създаден на</label>
+        <div class="badge" th:text="${#temporals.format(property.createdOn, 'dd.MM.yyyy HH:mm')}">01.01.2025</div>
+      </div>
+      <div>
+        <label>Актуализиран на</label>
+        <div class="badge" th:text="${#temporals.format(property.updatedOn, 'dd.MM.yyyy HH:mm')}">01.02.2025</div>
+      </div>
+    </div>
+
+    <div class="form-row" style="margin-top: 16px;">
+      <label>Описание</label>
+      <p style="color: var(--muted);" th:text="${property.description}">Подробно описание на имота...</p>
+    </div>
+
+    <form th:if="${property.active and property.buyer == null}" th:action="@{/property/{id}(id=${property.id})}" method="post">
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Прояви интерес</button>
+        <a th:href="@{/buy}" class="btn btn-outline">Назад</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">© <span id="y"></span> RealEst8</div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

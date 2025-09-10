@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Купи имот - RealEst8</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="/">
+      <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M3 11l9-7 9 7" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M9 21v-6h6v6" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      RealEst8
+    </a>
+    <nav class="nav-links">
+      <a th:href="@{/dashboard}">Начало</a>
+      <a th:href="@{/profile}">Моят профил</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Налични имоти</h1>
+    <p>Филтрирай по бюджет.</p>
+    <form class="search" method="get" action="/buy">
+      <select name="budgetMax">
+        <option value="" th:selected="${budgetMax == null}">Бюджет</option>
+        <option value="100000" th:selected="${budgetMax != null and budgetMax.intValue() == 100000}">до 100 000 €</option>
+        <option value="200000" th:selected="${budgetMax != null and budgetMax.intValue() == 200000}">до 200 000 €</option>
+        <option value="300000" th:selected="${budgetMax != null and budgetMax.intValue() == 300000}">до 300 000 €</option>
+      </select>
+      <button class="btn btn-primary" type="submit">Търси</button>
+    </form>
+  </section>
+
+  <section class="properties" th:if="${properties != null and !properties.isEmpty()}">
+    <h3 class="section-title">Имоти за покупка</h3>
+    <div class="card-grid">
+      <article th:each="property : ${properties}" class="card">
+        <img th:if="${property.image != null and !property.image.isEmpty()}" th:src="@{${property.image}}" alt="Property Image">
+        <div class="card-body">
+          <div class="price" th:text="${property.price} + ' €'">100000 €</div>
+          <div class="badge" th:text="${property.title}">Имот</div>
+          <p th:text="${property.description}" style="color: var(--muted);"></p>
+          <a th:href="@{/property/{id}(id=${property.id})}" class="btn btn-outline">Разгледай</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <p th:if="${#lists.isEmpty(properties)}" style="text-align:center; color: var(--muted);">Все още няма налични имоти за покупка.</p>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div>© <span id="y"></span> RealEst8</div>
+      <nav class="nav-links">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">X</a>
+        <a href="#">Контакти</a>
+        <a href="#">Поверителност</a>
+        <a href="#">Условия</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

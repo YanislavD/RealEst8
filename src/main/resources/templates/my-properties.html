@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Моите имоти - RealEst8</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<main class="container">
+    <h1 style="margin-top:24px;">Моите имоти</h1>
+
+    <div th:if="${#fields.hasErrors('successMessage')}" th:text="${successMessage}" class="badge" style="margin-top:10px; border-color: rgba(34,197,94,0.4); color:#bbf7d0;"></div>
+
+    <table class="table" style="margin-top: 16px;">
+        <thead>
+        <tr>
+            <th>Име</th>
+            <th>Цена</th>
+            <th>Локация</th>
+            <th>Статус</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="property : ${properties}">
+            <td th:text="${property.title}">Имот</td>
+            <td th:text="${property.price} + ' €'">100000 €</td>
+            <td th:text="${property.location}">София</td>
+            <td>
+                <span class="badge" th:text="${property.active ? 'Активен' : 'Купен'}" th:styleappend="${property.active} ? 'background: rgba(34,197,94,0.12); border-color: rgba(34,197,94,0.35);' : 'background: rgba(239,68,68,0.12); border-color: rgba(239,68,68,0.35);'"></span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

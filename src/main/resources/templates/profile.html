@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>RealEst8 - Моят профил</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="/"><span class="logo-badge"></span> RealEst8</a>
+    <nav class="nav-links">
+      <a th:href="@{/dashboard}">Начало</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="form">
+    <h2>Моят профил</h2>
+
+    <div style="display:flex; justify-content:center; margin-bottom:12px;">
+      <img th:src="${user.profilePicture}" alt="Profile Picture" style="width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--brand);">
+    </div>
+
+    <form th:action="@{/profile/edit}" th:object="${user}" method="post" enctype="multipart/form-data">
+      <div class="form-row">
+        <label><i class="fa fa-image"></i> Снимка</label>
+        <input class="input" type="file" th:field="*{profilePicture}" accept="image/*">
+      </div>
+      <div class="form-row">
+        <label><i class="fa fa-user"></i> Първо име</label>
+        <input class="input" type="text" th:field="*{firstName}" placeholder="Първо име" required>
+      </div>
+      <div class="form-row">
+        <label><i class="fa fa-user"></i> Фамилия</label>
+        <input class="input" type="text" th:field="*{lastName}" placeholder="Фамилия" required>
+      </div>
+      <div class="form-row">
+        <label><i class="fa fa-envelope"></i> Имейл</label>
+        <input class="input" type="email" th:field="*{email}" placeholder="Имейл" required>
+      </div>
+      <div class="form-row">
+        <label><i class="fa fa-home"></i> Държава</label>
+        <input class="input" type="text" th:field="*{country}" placeholder="Държава">
+      </div>
+
+      <div class="form-actions">
+        <div class="badge">Последна редакция: <span th:text="${#temporals.format(user.updatedOn, 'dd MMM yyyy HH:mm')}">дд.МММ.гггг чч:мм</span></div>
+        <div style="display:flex; gap:10px;">
+          <button type="submit" class="btn btn-primary">Запази промените</button>
+          <a th:href="@{/dashboard}" class="btn btn-outline">Към началото</a>
+        </div>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div>© <span id="y"></span> RealEst8</div>
+      <nav class="nav-links">
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">X</a>
+        <a href="#">Контакти</a>
+        <a href="#">Поверителност</a>
+        <a href="#">Условия</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

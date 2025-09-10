@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RealEst8</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="/">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3 11l9-7 9 7" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 21v-6h6v6" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        RealEst8
+      </a>
+      <nav class="nav-links">
+        <a class="btn btn-outline" href="/login">Вход</a>
+        <a class="btn btn-primary" href="/register">Регистрация</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Намери своя нов дом</h1>
+      <p>Търсене и сравнение на апартаменти, къщи и парцели в България.</p>
+    </section>
+
+    <h3 class="section-title">Актуални предложения</h3>
+    <div class="card-grid" th:if="${featured != null and !featured.isEmpty()}">
+      <article class="card" th:each="p : ${featured}">
+        <img th:if="${p.image != null and !p.image.isEmpty()}" th:src="@{${p.image}}" alt="Property">
+        <div class="card-body">
+          <div class="price" th:text="${p.price} + ' €'">€ 0</div>
+          <div class="badge" th:text="${p.title}">Имот</div>
+          <a class="btn btn-outline" th:href="@{/property/{id}(id=${p.id})}">Разгледай</a>
+        </div>
+      </article>
+    </div>
+    <p th:if="${featured == null or #lists.isEmpty(featured)}" style="color: var(--muted);">Все още няма обяви.</p>
+
+    <section class="stats">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🏠</div>
+          <div class="stat-content">
+            <div class="value" th:text="${statsActive}">0</div>
+            <div class="label">Активни обяви</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👤</div>
+          <div class="stat-content">
+            <div class="value" th:text="${statsUsers}">0</div>
+            <div class="label">Регистрирани потребители</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>© <span id="y"></span> RealEst8</div>
+        <nav class="nav-links">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">X</a>
+          <a href="#">Контакти</a>
+          <a href="#">Поверителност</a>
+          <a href="#">Условия</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
